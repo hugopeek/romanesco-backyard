@@ -92,6 +92,10 @@ $_lang['collections.notes.children'] = 'Notes';
 $_lang['collections.notes.children.create'] = 'Add Note';
 $_lang['collections.notes.children.back_to_collection_label'] = 'All Notes';
 
+$_lang['collections.notifications.children'] = 'Notifications';
+$_lang['collections.notifications.children.create'] = 'Add Notification';
+$_lang['collections.notifications.children.back_to_collection_label'] = 'All Notifications';
+
 
 // ContentBlocks
 // ---------------------------------------------------------------------
