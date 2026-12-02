@@ -802,12 +802,12 @@
   display: none !important;
 }
 
-.chunkOutput #header.without.hero:not(.non-stick) + #toolbar {
+.chunkOutput #header.without.hero:not(.non-stick):not(.with.notification) + #toolbar {
   padding-top: 9rem;
 }
 
 @media only screen and (max-width: 767.98px) {
-  .chunkOutput #header.without.hero:not(.non-stick) + #toolbar {
+  .chunkOutput #header.without.hero:not(.non-stick):not(.with.notification) + #toolbar {
     padding-top: 8rem;
   }
 }
@@ -832,6 +832,22 @@
   .chunkOutput body.detail #header.without.hero:not(.non-stick) + #main #sidebar {
     margin-top: 8rem;
   }
+}
+
+.chunkOutput #header.with.notification:not(.non-stick) {
+  display: initial;
+}
+
+.chunkOutput #header.with.notification:not(.non-stick) + #main {
+  margin-top: -8rem;
+  overflow-anchor: none;
+}
+
+.chunkOutput #header > .sticky-sentinel {
+  height: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
 }
 
 @media only screen and (max-width: 991.98px) {
@@ -3745,7 +3761,6 @@
 
 .chunkOutput .ui.justified.container {
   text-align: justify;
-  -webkit-hyphens: auto;
   -ms-hyphens: auto;
   hyphens: auto;
 }
@@ -11785,8 +11800,6 @@
 
 .chunkOutput .ui.image.lightbox:not(.card) > figcaption {
   position: absolute;
-  left: 0;
-  right: 0;
   margin: 0 auto;
 }
 
@@ -11879,6 +11892,15 @@
 .chunkOutput .ui.svg.image svg {
   width: 100%;
   height: auto;
+}
+
+.chunkOutput a.ui.svg.image svg.muted {
+  color: rgba(0, 0, 0, 0.4);
+  transition: color, 0.2s;
+}
+
+.chunkOutput a.ui.svg.image svg.muted:hover {
+  color: rgba(0, 0, 0, 0.6);
 }
 
 @media only screen and (max-width: 767.98px) {
@@ -17929,7 +17951,6 @@
 .chunkOutput .ui.ui.grid > .justified.column,
 .chunkOutput .ui.ui.grid > .row > .justified.column {
   text-align: justify;
-  -webkit-hyphens: auto;
   -ms-hyphens: auto;
   hyphens: auto;
 }
@@ -21059,12 +21080,15 @@ Floated Menu / Item
 }
 
 .chunkOutput #menu.sticky {
-  position: fixed;
   top: 0;
   width: 100%;
   transition: height 0.2s, top 0.2s;
   background: rgba(255, 255, 255, 0.95);
   z-index: 9999;
+}
+
+.chunkOutput #menu.sticky:not(.native) {
+  position: fixed;
 }
 
 .chunkOutput #menu.sticky .logo {
